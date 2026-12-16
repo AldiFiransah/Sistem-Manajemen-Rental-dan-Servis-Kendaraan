@@ -1,11 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1">
-    
-</AnchorPane>
+<BorderPane prefHeight="600.0" prefWidth="920.0" style="-fx-background-color: #F8FAFC;"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController">
+
+    <left>
+        <VBox prefWidth="230.0" spacing="10.0" style="-fx-background-color: #1E293B;">
+            <padding><Insets bottom="20.0" left="15.0" right="15.0" top="20.0" /></padding>
+
+            <Label text="FLEET MANAGER" textFill="WHITE">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+            <Label fx:id="lblUserInfo" text="User: -" textFill="#94A3B8" wrapText="true" />
+            <Label fx:id="lblRoleBadge" style="-fx-background-color: #334155; -fx-padding: 3 8; -fx-background-radius: 4;"
+                   text="Role: -" textFill="#38BDF8" />
+
+            <Separator opacity="0.2" />
+
+            <Button alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;"
+                    text="📊 Dashboard Ringkasan" />
+
+            <Button fx:id="btnMenuKendaraan" alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    onAction="#bukaMenuLain"
+                    style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
+                    text="🚗 Katalog &amp; CRUD Kendaraan" />
+
+            <Button fx:id="btnMenuServis" alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    onAction="#bukaMenuLain"
+                    style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
+                    text="🔧 Detail &amp; Status Servis" />
+
+            <Button fx:id="btnMenuPelanggan" alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    onAction="#bukaMenuLain"
+                    style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
+                    text="👥 Data Pelanggan" />
+
+            <Button fx:id="btnMenuTransaksi" alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    onAction="#bukaMenuLain"
+                    style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
+                    text="📝 Transaksi Penyewaan" />
+
+            <Button fx:id="btnMenuPengembalian" alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    onAction="#bukaMenuLain"
+                    style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
+                    text="🔄 Pengembalian &amp; Denda" />
+
+            <Button fx:id="btnMenuLaporan" alignment="BASELINE_LEFT" maxWidth="Infinity"
+                    onAction="#bukaMenuLain"
+                    style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
+                    text="📑 Laporan Keuangan" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button maxWidth="Infinity" onAction="#handleLogout"
+                    style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold;"
+                    text="Keluar (Logout)" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20.0">
+            <padding><Insets bottom="25.0" left="25.0" right="25.0" top="25.0" /></padding>
+
+            <HBox alignment="CENTER_LEFT">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Dashboard Ringkasan Armada" textFill="#0F172A">
+                        <font><Font name="System Bold" size="22.0" /></font>
+                    </Label>
+                    <Label text="Pantauan status ketersediaan unit kendaraan dan operasional harian" textFill="#64748B" />
+                </VBox>
+                <Button onAction="#refreshStatistik" style="-fx-background-color: #E2E8F0;" text="↻ Refresh Data" />
+            </HBox>
+
+            <HBox spacing="15.0">
+                <VBox spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="15.0" left="18.0" right="18.0" top="15.0" /></padding>
+                    <Label text="TOTAL ARMADA" textFill="#64748B"><font><Font name="System Bold" size="11.0" /></font></Label>
+                    <Label fx:id="lblTotalArmada" text="0" textFill="#0F172A"><font><Font name="System Bold" size="28.0" /></font></Label>
+                </VBox>
+
+                <VBox spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #BBF7D0; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="15.0" left="18.0" right="18.0" top="15.0" /></padding>
+                    <Label text="UNIT TERSEDIA" textFill="#15803D"><font><Font name="System Bold" size="11.0" /></font></Label>
+                    <Label fx:id="lblTersedia" text="0" textFill="#16A34A"><font><Font name="System Bold" size="28.0" /></font></Label>
+                </VBox>
+
+                <VBox spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #BFDBFE; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="15.0" left="18.0" right="18.0" top="15.0" /></padding>
+                    <Label text="SEDANG DISEWA" textFill="#1D4ED8"><font><Font name="System Bold" size="11.0" /></font></Label>
+                    <Label fx:id="lblDisewa" text="0" textFill="#2563EB"><font><Font name="System Bold" size="28.0" /></font></Label>
+                </VBox>
+
+                <VBox spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #FECACA; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                    <padding><Insets bottom="15.0" left="18.0" right="18.0" top="15.0" /></padding>
+                    <Label text="DALAM SERVIS" textFill="#B91C1C"><font><Font name="System Bold" size="11.0" /></font></Label>
+                    <Label fx:id="lblServis" text="0" textFill="#DC2626"><font><Font name="System Bold" size="28.0" /></font></Label>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                <Label text="Status Armada Terkini" textFill="#1E293B">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <TableView fx:id="tblArmada" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNopol" prefWidth="120.0" text="Nomor Polisi" />
+                        <TableColumn fx:id="colJenis" prefWidth="110.0" text="Jenis" />
+                        <TableColumn fx:id="colMerek" prefWidth="180.0" text="Merek / Tipe" />
+                        <TableColumn fx:id="colTahun" prefWidth="90.0" text="Tahun" />
+                        <TableColumn fx:id="colTarif" prefWidth="140.0" text="Tarif Harian" />
+                        <TableColumn fx:id="colStatus" prefWidth="130.0" text="Status" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

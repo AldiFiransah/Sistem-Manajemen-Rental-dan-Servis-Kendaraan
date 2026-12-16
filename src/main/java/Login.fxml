@@ -1,11 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1">
-    
-</AnchorPane>
+<VBox alignment="CENTER" prefHeight="450.0" prefWidth="650.0" spacing="18.0"
+      style="-fx-background-color: #F4F6F9;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LoginController">
+
+    <VBox alignment="CENTER" maxWidth="380.0" spacing="14.0"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+        <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+        </padding>
+
+        <Label text="RENTAL &amp; SERVIS KENDARAAN" textFill="#1E293B">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+        <Label text="Silakan masuk menggunakan akun petugas" textFill="#64748B" />
+
+        <Separator />
+
+        <VBox spacing="5.0">
+            <Label text="Username" textFill="#334155" />
+            <TextField fx:id="txtUsername" promptText="Contoh: admin atau staff" />
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Password" textFill="#334155" />
+            <PasswordField fx:id="txtPassword" onAction="#handleLogin" promptText="Masukkan password" />
+        </VBox>
+
+        <Label fx:id="lblError" textFill="#DC2626" visible="false" wrapText="true" />
+
+        <Button maxWidth="Infinity" onAction="#handleLogin" prefHeight="38.0"
+                style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6;"
+                text="MASUK KE SISTEM" />
+
+        <Label text="Demo Akun: admin / admin123  |  staff / staff123" textFill="#94A3B8">
+            <font><Font size="11.0" /></font>
+        </Label>
+    </VBox>
+</VBox>

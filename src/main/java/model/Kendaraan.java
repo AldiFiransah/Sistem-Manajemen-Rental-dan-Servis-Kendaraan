@@ -4,10 +4,33 @@
  */
 package model;
 
-/**
- *
- * @author Lenovo
- */
-public class Kendaraan {
-    
+public abstract class Kendaraan {
+    private String nomorPolisi;
+    private String merek;
+    private int tahun;
+    private double tarifHarian;
+    private String status; // "Tersedia", "Disewa", "Dalam Servis"
+
+    public Kendaraan(String nomorPolisi, String merek, int tahun, double tarifHarian, String status) {
+        this.nomorPolisi = nomorPolisi;
+        this.merek = merek;
+        this.tahun = tahun;
+        this.tarifHarian = tarifHarian;
+        this.status = status;
+    }
+
+    public String getNomorPolisi() { return nomorPolisi; }
+    public String getMerek() { return merek; }
+    public int getTahun() { return tahun; }
+    public double getTarifHarian() { return tarifHarian; }
+    public String getStatus() { return status; }
+
+    public void setStatus(String status) {
+        if (status.equals("Tersedia") || status.equals("Disewa") || status.equals("Dalam Servis")) {
+            this.status = status;
+        }
+    }
+
+    public abstract String getJenisKendaraan();
+    public abstract double hitungBiayaSewa(int jumlahHari);
 }
