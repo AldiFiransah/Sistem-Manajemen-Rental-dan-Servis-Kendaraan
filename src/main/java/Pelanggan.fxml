@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="560.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PelangganController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #1e293b; -fx-padding: 12 18;">
+         <Label text="Data Pelanggan &amp; Verifikasi" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button text="Ke Form Transaksi →" onAction="#bukaTransaksi" style="-fx-background-color: #10b981; -fx-text-fill: white;" />
+      </HBox>
+   </top>
+
+   <left>
+      <VBox prefWidth="290.0" spacing="8.0" style="-fx-background-color: #f8fafc; -fx-padding: 16;">
+         <Label text="ID Pelanggan" />
+         <TextField fx:id="txtId" editable="false" />
+
+         <Label text="NIK (16 Digit)" />
+         <TextField fx:id="txtNik" promptText="16 digit angka" />
+
+         <Label text="Nama Lengkap" />
+         <TextField fx:id="txtNama" promptText="Nama sesuai KTP" />
+
+         <Label text="No. Telepon" />
+         <TextField fx:id="txtTelepon" promptText="08xxxxxxxxxx" />
+
+         <Label text="No. SIM (12-14 Digit)" />
+         <TextField fx:id="txtSim" promptText="12-14 digit angka" />
+
+         <CheckBox fx:id="chkVerif" text="Data &amp; Identitas Terverifikasi" />
+         <Label fx:id="lblPesan" wrapText="true" />
+
+         <HBox spacing="8.0">
+            <Button text="Simpan" onAction="#simpanData" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+            <Button text="Ubah" onAction="#ubahData" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+            <Button text="Hapus" onAction="#hapusData" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+         </HBox>
+      </VBox>
+   </left>
+
+   <center>
+      <TableView fx:id="tblPelanggan" onMouseClicked="#pilihBaris">
+         <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="70.0" text="ID" />
+            <TableColumn fx:id="colNik" prefWidth="130.0" text="NIK" />
+            <TableColumn fx:id="colNama" prefWidth="140.0" text="Nama" />
+            <TableColumn fx:id="colTelp" prefWidth="110.0" text="Telepon" />
+            <TableColumn fx:id="colSim" prefWidth="110.0" text="No. SIM" />
+            <TableColumn fx:id="colStatus" prefWidth="115.0" text="Status" />
+         </columns>
+      </TableView>
+   </center>
+</BorderPane>

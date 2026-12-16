@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="560.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TransaksiSewaController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #1e293b; -fx-padding: 12 18;">
+         <Button text="← Data Pelanggan" onAction="#kembaliPelanggan" />
+         <Label text="Form Transaksi Penyewaan" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
+      </HBox>
+   </top>
+
+   <left>
+      <VBox prefWidth="300.0" spacing="8.0" style="-fx-background-color: #f8fafc; -fx-padding: 16;">
+         <Label text="Kode Transaksi" />
+         <TextField fx:id="txtKode" editable="false" />
+
+         <Label text="Pelanggan Terverifikasi" />
+         <ComboBox fx:id="cmbPelanggan" maxWidth="Infinity" />
+
+         <Label text="Kendaraan" />
+         <ComboBox fx:id="cmbKendaraan" maxWidth="Infinity" onAction="#hitungEstimasi" />
+
+         <Label text="Tanggal Mulai" />
+         <DatePicker fx:id="dpMulai" maxWidth="Infinity" onAction="#hitungEstimasi" />
+
+         <Label text="Tanggal Selesai" />
+         <DatePicker fx:id="dpSelesai" maxWidth="Infinity" onAction="#hitungEstimasi" />
+
+         <CheckBox fx:id="chkSupir" text="Jasa Supir (+Rp50.000/hari)" onAction="#hitungEstimasi" />
+         <Label fx:id="lblEstimasi" style="-fx-font-weight: bold;" text="Total: Rp 0" />
+         <Label fx:id="lblPesan" wrapText="true" />
+
+         <Button text="Simpan Transaksi" onAction="#prosesSewa" maxWidth="Infinity" style="-fx-background-color: #2563eb; -fx-text-fill: white;" />
+      </VBox>
+   </left>
+
+   <center>
+      <TableView fx:id="tblTransaksi">
+         <padding><Insets top="16" right="16" bottom="16" left="16" /></padding>
+         <columns>
+            <TableColumn fx:id="colKode" prefWidth="80.0" text="Kode" />
+            <TableColumn fx:id="colPelanggan" prefWidth="140.0" text="Pelanggan" />
+            <TableColumn fx:id="colKendaraan" prefWidth="150.0" text="Kendaraan" />
+            <TableColumn fx:id="colMulai" prefWidth="95.0" text="Mulai" />
+            <TableColumn fx:id="colSelesai" prefWidth="95.0" text="Selesai" />
+            <TableColumn fx:id="colTotal" prefWidth="110.0" text="Total Biaya" />
+         </columns>
+      </TableView>
+   </center>
+</BorderPane>

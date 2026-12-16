@@ -116,11 +116,19 @@ public class DashboardController {
     @FXML
     private void bukaMenuLain(ActionEvent event) {
         Button sumber = (Button) event.getSource();
-        Alert info = new Alert(Alert.AlertType.INFORMATION);
-        info.setTitle("Navigasi Halaman Anggota");
-        info.setHeaderText("Menuju: " + sumber.getText());
-        info.setContentText("Hubungkan tombol ini dengan FXMLLoader ke file .fxml milik Anggota 3 atau 4.");
-        info.showAndWait();
+        String teks = sumber.getText();
+
+        if (teks.contains("Data Pelanggan")) {
+            pindahHalaman(event, "/Pelanggan.fxml", "Data Pelanggan & Verifikasi");
+        } else if (teks.contains("Transaksi Penyewaan")) {
+            pindahHalaman(event, "/TransaksiSewa.fxml", "Form Transaksi Penyewaan");
+        } else {
+            Alert info = new Alert(Alert.AlertType.INFORMATION);
+            info.setTitle("Navigasi Halaman Anggota");
+            info.setHeaderText("Menuju: " + teks);
+            info.setContentText("Hubungkan tombol ini dengan FXMLLoader ke file .fxml milik anggota lain.");
+            info.showAndWait();
+        }
     }
 
     @FXML
