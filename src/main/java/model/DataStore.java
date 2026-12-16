@@ -13,6 +13,7 @@ public class DataStore {
     private static User currentUser;
     private static final List<User> daftarUser = new ArrayList<>();
     private static final ObservableList<Kendaraan> daftarKendaraan = FXCollections.observableArrayList();
+    private static final ObservableList<CatatanServis> daftarServis = FXCollections.observableArrayList();
 
     static {
         daftarUser.add(new User("admin", "admin123", "Budi Santoso (Owner)", "Admin"));
@@ -23,6 +24,8 @@ public class DataStore {
         daftarKendaraan.add(new Motor("BE 9012 EF", "Yamaha NMAX", 2024, 150000, "Tersedia"));
         daftarKendaraan.add(new Motor("BE 3456 GH", "Honda Vario 160", 2023, 120000, "Dalam Servis"));
         daftarKendaraan.add(new Minibus("BE 7890 IJ", "Toyota HiAce", 2022, 950000, "Tersedia"));
+
+        daftarServis.add(new CatatanServis("SRV-001", daftarKendaraan.get(3), "2026-12-16", "Servis rutin CVT & ganti oli", 180000));
     }
 
     public static User autentikasi(String username, String password) {
@@ -38,5 +41,32 @@ public class DataStore {
     public static User getCurrentUser() { return currentUser; }
     public static void logout() { currentUser = null; }
     public static ObservableList<Kendaraan> getDaftarKendaraan() { return daftarKendaraan; }
-}
 
+    public static boolean tambahKendaraan(Kendaraan baru) {
+        for (Kendaraan k : daftarKendaraan) {
+            if (k.getNomorPolisi().equalsIgnoreCase(baru.getNomorPolisi())) {
+                return false;
+            }
+        }
+        daftarKendaraan.add(baru);
+        return true;
+    }
+
+    public static boolean hapusKendaraan(Kendaraan k) {
+        if (k.getStatus().equals("Disewa")) {
+            return false;
+        }
+        return daftarKendaraan.remove(k);
+    }
+
+    public static ObservableList<CatatanServis> getDaftarServis() { return daftarServis; }
+
+    public static void tambahServis(CatatanServis cs) {
+        cs.getKendaraan().setStatus("Dalam Servis");
+        daftarServis.add(cs);
+    }
+
+    public static void selesaikanServis(CatatanServis cs) {
+        cs.selesaikanServis();
+    }
+}

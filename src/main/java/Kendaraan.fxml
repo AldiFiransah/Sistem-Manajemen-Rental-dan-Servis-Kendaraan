@@ -1,0 +1,80 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="620.0" prefWidth="960.0" style="-fx-background-color: #F8FAFC;"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.KendaraanController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #1E293B;">
+            <padding><Insets bottom="15.0" left="25.0" right="25.0" top="15.0" /></padding>
+            <Button onAction="#kembaliKeDashboard" style="-fx-background-color: #334155; -fx-text-fill: white;" text="← Kembali ke Dashboard" />
+            <Label text="Katalog &amp; Manajemen Armada Kendaraan" textFill="WHITE">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20.0">
+            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+
+            <!-- Form Input CRUD -->
+            <VBox prefWidth="310.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                <padding><Insets bottom="18.0" left="18.0" right="18.0" top="18.0" /></padding>
+
+                <Label text="Form Data Kendaraan" textFill="#0F172A">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <Separator />
+
+                <Label text="Jenis Kendaraan" />
+                <ComboBox fx:id="cmbJenis" maxWidth="Infinity" />
+
+                <Label text="Nomor Polisi" />
+                <TextField fx:id="txtNopol" promptText="Contoh: BE 1122 XY" />
+
+                <Label text="Merek / Tipe" />
+                <TextField fx:id="txtMerek" promptText="Contoh: Honda Civic" />
+
+                <Label text="Tahun Keluaran" />
+                <TextField fx:id="txtTahun" promptText="Contoh: 2023" />
+
+                <Label text="Tarif Harian (Rp)" />
+                <TextField fx:id="txtTarif" promptText="Contoh: 350000" />
+
+                <Label text="Status Unit" />
+                <ComboBox fx:id="cmbStatus" maxWidth="Infinity" />
+
+                <HBox spacing="8.0">
+                    <Button maxWidth="Infinity" onAction="#handleTambah" style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;" text="Tambah" HBox.hgrow="ALWAYS" />
+                    <Button maxWidth="Infinity" onAction="#handleUbah" style="-fx-background-color: #D97706; -fx-text-fill: white; -fx-font-weight: bold;" text="Ubah" HBox.hgrow="ALWAYS" />
+                </HBox>
+                <HBox spacing="8.0">
+                    <Button maxWidth="Infinity" onAction="#handleHapus" style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold;" text="Hapus" HBox.hgrow="ALWAYS" />
+                    <Button maxWidth="Infinity" onAction="#handleReset" style="-fx-background-color: #E2E8F0; -fx-text-fill: #1E293B;" text="Reset" HBox.hgrow="ALWAYS" />
+                </HBox>
+            </VBox>
+
+            <!-- Tabel Daftar Kendaraan -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <Label text="Daftar Armada (Klik baris untuk mengedit atau menghapus)" textFill="#475569" />
+                <TableView fx:id="tblKendaraan" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNopol" prefWidth="105.0" text="No. Polisi" />
+                        <TableColumn fx:id="colJenis" prefWidth="85.0" text="Jenis" />
+                        <TableColumn fx:id="colMerek" prefWidth="150.0" text="Merek / Tipe" />
+                        <TableColumn fx:id="colTahun" prefWidth="65.0" text="Tahun" />
+                        <TableColumn fx:id="colTarif" prefWidth="120.0" text="Tarif / Hari" />
+                        <TableColumn fx:id="colStatus" prefWidth="105.0" text="Status" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

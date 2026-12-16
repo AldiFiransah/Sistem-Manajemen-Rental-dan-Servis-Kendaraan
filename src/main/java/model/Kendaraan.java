@@ -25,6 +25,24 @@ public abstract class Kendaraan {
     public double getTarifHarian() { return tarifHarian; }
     public String getStatus() { return status; }
 
+    public void setMerek(String merek) {
+        if (merek != null && !merek.trim().isEmpty()) {
+            this.merek = merek.trim();
+        }
+    }
+
+    public void setTahun(int tahun) {
+        if (tahun >= 1990 && tahun <= 2030) {
+            this.tahun = tahun;
+        }
+    }
+
+    public void setTarifHarian(double tarifHarian) {
+        if (tarifHarian > 0) {
+            this.tarifHarian = tarifHarian;
+        }
+    }
+
     public void setStatus(String status) {
         if (status.equals("Tersedia") || status.equals("Disewa") || status.equals("Dalam Servis")) {
             this.status = status;

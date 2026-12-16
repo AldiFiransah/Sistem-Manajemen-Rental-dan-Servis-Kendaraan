@@ -27,12 +27,12 @@
                     text="📊 Dashboard Ringkasan" />
 
             <Button fx:id="btnMenuKendaraan" alignment="BASELINE_LEFT" maxWidth="Infinity"
-                    onAction="#bukaMenuLain"
+                    onAction="#bukaMenuKendaraan"
                     style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
                     text="🚗 Katalog &amp; CRUD Kendaraan" />
 
             <Button fx:id="btnMenuServis" alignment="BASELINE_LEFT" maxWidth="Infinity"
-                    onAction="#bukaMenuLain"
+                    onAction="#bukaMenuServis"
                     style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0;"
                     text="🔧 Detail &amp; Status Servis" />
 

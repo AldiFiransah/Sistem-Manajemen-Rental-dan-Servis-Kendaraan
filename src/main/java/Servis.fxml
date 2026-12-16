@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="620.0" prefWidth="960.0" style="-fx-background-color: #F8FAFC;"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ServisController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #1E293B;">
+            <padding><Insets bottom="15.0" left="25.0" right="25.0" top="15.0" /></padding>
+            <Button onAction="#kembaliKeDashboard" style="-fx-background-color: #334155; -fx-text-fill: white;" text="← Kembali ke Dashboard" />
+            <Label text="Detail &amp; Status Servis Kendaraan" textFill="WHITE">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20.0">
+            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+
+            <!-- Form Pencatatan Servis -->
+            <VBox prefWidth="310.0" spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                <padding><Insets bottom="18.0" left="18.0" right="18.0" top="18.0" /></padding>
+
+                <Label text="Catat Servis Baru" textFill="#0F172A">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <Separator />
+
+                <Label text="Pilih Kendaraan" />
+                <ComboBox fx:id="cmbKendaraan" maxWidth="Infinity" />
+
+                <Label text="Tanggal Masuk Servis" />
+                <DatePicker fx:id="dpTanggal" maxWidth="Infinity" />
+
+                <Label text="Keluhan / Jenis Perawatan" />
+                <TextField fx:id="txtKeluhan" promptText="Contoh: Ganti oli &amp; cek rem" />
+
+                <Label text="Estimasi Biaya (Rp)" />
+                <TextField fx:id="txtBiaya" promptText="Contoh: 250000" />
+
+                <Button maxWidth="Infinity" onAction="#handleMasukServis"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;"
+                        text="Masukkan ke Servis" />
+
+                <Separator />
+
+                <Button maxWidth="Infinity" onAction="#handleSelesaiServis"
+                        style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold;"
+                        text="✓ Tandai Servis Selesai" />
+            </VBox>
+
+            <!-- Tabel Riwayat Servis -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <Label text="Daftar Riwayat &amp; Antrean Servis" textFill="#475569" />
+                <TableView fx:id="tblServis" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
+                        <TableColumn fx:id="colNopol" prefWidth="100.0" text="No. Polisi" />
+                        <TableColumn fx:id="colMerek" prefWidth="135.0" text="Kendaraan" />
+                        <TableColumn fx:id="colTanggal" prefWidth="95.0" text="Tanggal" />
+                        <TableColumn fx:id="colKeluhan" prefWidth="165.0" text="Keluhan / Servis" />
+                        <TableColumn fx:id="colBiaya" prefWidth="110.0" text="Biaya" />
+                        <TableColumn fx:id="colStatus" prefWidth="85.0" text="Status" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

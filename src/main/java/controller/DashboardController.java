@@ -67,7 +67,7 @@ public class DashboardController {
     }
 
     private void inisialisasiTabel() {
-        NumberFormat rupiah = NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
+        NumberFormat rupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"));
 
         colNopol.setCellValueFactory(new PropertyValueFactory<>("nomorPolisi"));
         colJenis.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getJenisKendaraan()));
@@ -104,23 +104,37 @@ public class DashboardController {
     }
 
     @FXML
+    private void bukaMenuKendaraan(ActionEvent event) {
+        pindahHalaman(event, "/Kendaraan.fxml", "Katalog & Manajemen Armada Kendaraan");
+    }
+
+    @FXML
+    private void bukaMenuServis(ActionEvent event) {
+        pindahHalaman(event, "/Servis.fxml", "Detail & Status Servis Kendaraan");
+    }
+
+    @FXML
     private void bukaMenuLain(ActionEvent event) {
         Button sumber = (Button) event.getSource();
         Alert info = new Alert(Alert.AlertType.INFORMATION);
         info.setTitle("Navigasi Halaman Anggota");
         info.setHeaderText("Menuju: " + sumber.getText());
-        info.setContentText("Hubungkan tombol ini dengan FXMLLoader ke file .fxml milik Anggota 2, 3, atau 4.");
+        info.setContentText("Hubungkan tombol ini dengan FXMLLoader ke file .fxml milik Anggota 3 atau 4.");
         info.showAndWait();
     }
 
     @FXML
     private void handleLogout(ActionEvent event) {
         DataStore.logout();
+        pindahHalaman(event, "/Login.fxml", "Login - Sistem Manajemen Rental & Servis Kendaraan");
+    }
+
+    private void pindahHalaman(ActionEvent event, String fxmlPath, String judul) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/Login.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.setTitle("Login - Sistem Manajemen Rental & Servis Kendaraan");
+            stage.setTitle(judul);
             stage.centerOnScreen();
             stage.show();
         } catch (IOException e) {
