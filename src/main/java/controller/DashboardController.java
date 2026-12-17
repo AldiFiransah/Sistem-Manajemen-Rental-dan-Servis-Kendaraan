@@ -122,6 +122,10 @@ public class DashboardController {
             pindahHalaman(event, "/Pelanggan.fxml", "Data Pelanggan & Verifikasi");
         } else if (teks.contains("Transaksi Penyewaan")) {
             pindahHalaman(event, "/TransaksiSewa.fxml", "Form Transaksi Penyewaan");
+        } else if (teks.contains("Pengembalian")) {
+            pindahHalaman(event, "/Pengembalian.fxml", "Pengembalian & Hitung Denda");
+        } else if (teks.contains("Laporan Keuangan")) {
+            pindahHalaman(event, "/Laporan.fxml", "Laporan Keuangan & Riwayat Transaksi");
         } else {
             Alert info = new Alert(Alert.AlertType.INFORMATION);
             info.setTitle("Navigasi Halaman Anggota");

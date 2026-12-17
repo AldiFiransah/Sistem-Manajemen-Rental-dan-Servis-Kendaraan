@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="620.0" prefWidth="960.0" style="-fx-background-color: #F8FAFC;"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.PengembalianController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #1E293B;">
+            <padding><Insets bottom="15.0" left="25.0" right="25.0" top="15.0" /></padding>
+            <Button onAction="#kembaliKeDashboard" style="-fx-background-color: #334155; -fx-text-fill: white;" text="← Kembali ke Dashboard" />
+            <Label text="Pengembalian Kendaraan &amp; Hitung Denda" textFill="WHITE">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20.0">
+            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+
+            <!-- Form Pengembalian -->
+            <VBox prefWidth="330.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                <padding><Insets bottom="18.0" left="18.0" right="18.0" top="18.0" /></padding>
+
+                <Label text="Proses Pengembalian" textFill="#0F172A">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <Separator />
+
+                <Label text="Pilih Transaksi Aktif" />
+                <ComboBox fx:id="cmbTransaksi" maxWidth="Infinity" onAction="#hitungOtomatis" />
+
+                <Label text="Rencana Kembali" />
+                <TextField fx:id="txtRencanaKembali" editable="false" promptText="-" style="-fx-background-color: #F1F5F9;" />
+
+                <Label text="Tanggal Aktual Kembali" />
+                <DatePicker fx:id="dpTanggalAktual" maxWidth="Infinity" onAction="#hitungOtomatis" />
+
+                <Label text="Denda Kerusakan / Lainnya (Rp)" />
+                <TextField fx:id="txtDendaKerusakan" onKeyReleased="#hitungOtomatis" promptText="0" text="0" />
+
+                <Label text="Catatan Kondisi Kendaraan" />
+                <TextField fx:id="txtCatatan" promptText="Contoh: Baik / Baret ringan" />
+
+                <Separator />
+
+                <GridPane hgap="10.0" vgap="6.0">
+                    <Label text="Terlambat:" textFill="#475569" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label fx:id="lblHariTelat" text="0 hari" textFill="#0F172A" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <font><Font name="System Bold" size="12.0" /></font>
+                    </Label>
+                    <Label text="Denda Telat:" textFill="#DC2626" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label fx:id="lblDendaTelat" text="Rp 0" textFill="#DC2626" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Label text="Biaya Sewa:" textFill="#475569" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label fx:id="lblBiayaSewa" text="Rp 0" textFill="#0F172A" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="TOTAL BAYAR:" textFill="#0F172A" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                        <font><Font name="System Bold" size="13.0" /></font>
+                    </Label>
+                    <Label fx:id="lblTotalAkhir" text="Rp 0" textFill="#2563EB" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <font><Font name="System Bold" size="14.0" /></font>
+                    </Label>
+                </GridPane>
+
+                <Button maxWidth="Infinity" onAction="#handleSimpanPengembalian"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;"
+                        text="✓ Simpan Pengembalian" />
+            </VBox>
+
+            <!-- Tabel Riwayat Pengembalian -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <Label text="Riwayat Pengembalian &amp; Denda" textFill="#475569" />
+                <TableView fx:id="tblPengembalian" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="75.0" text="ID" />
+                        <TableColumn fx:id="colKodeTrx" prefWidth="75.0" text="Kode TRX" />
+                        <TableColumn fx:id="colPelanggan" prefWidth="120.0" text="Pelanggan" />
+                        <TableColumn fx:id="colKendaraan" prefWidth="115.0" text="Kendaraan" />
+                        <TableColumn fx:id="colTglKembali" prefWidth="90.0" text="Tgl Kembali" />
+                        <TableColumn fx:id="colDenda" prefWidth="95.0" text="Total Denda" />
+                        <TableColumn fx:id="colTotal" prefWidth="105.0" text="Total Akhir" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

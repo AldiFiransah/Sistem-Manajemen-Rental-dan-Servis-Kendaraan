@@ -60,13 +60,31 @@ public class DataStore {
     }
 
     public static ObservableList<CatatanServis> getDaftarServis() { return daftarServis; }
-
+    
     public static void tambahServis(CatatanServis cs) {
         cs.getKendaraan().setStatus("Dalam Servis");
         daftarServis.add(cs);
     }
+    private static final ObservableList<Pengembalian> daftarPengembalian = FXCollections.observableArrayList();
 
     public static void selesaikanServis(CatatanServis cs) {
         cs.selesaikanServis();
+    }
+    
+    public static ObservableList<Pengembalian> getDaftarPengembalian() {
+        return daftarPengembalian;
+    }
+
+    public static void tambahPengembalian(Pengembalian p) {
+        daftarPengembalian.add(p);
+    }
+
+    public static boolean sudahDikembalikan(String kodeTransaksi) {
+        for (Pengembalian p : daftarPengembalian) {
+            if (p.getTransaksi().getKode().equalsIgnoreCase(kodeTransaksi)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
