@@ -7,6 +7,7 @@
 <BorderPane prefHeight="560.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TransaksiSewaController">
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #1e293b; -fx-padding: 12 18;">
+         <Button text="← Kembali ke Dashboard" onAction="#kembaliKeDashboard" style="-fx-background-color: #334155; -fx-text-fill: white;" />
          <Button text="← Data Pelanggan" onAction="#kembaliPelanggan" />
          <Label text="Form Transaksi Penyewaan" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
       </HBox>
